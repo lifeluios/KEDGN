@@ -1,0 +1,69 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Debug MaskedEmbedGRU (P12)",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/mmx/tools/train.py",
+            "args": [
+                "${workspaceFolder}/mmx/config/embedGRU/p12_masked_gru.py",
+                "--no-pin-memory",
+                "--no-persistent-workers",
+                "--cfg-options",
+                "train_dataloader.num_workers=0",
+                "val_dataloader.num_workers=0",
+                "test_dataloader.num_workers=0",
+                "train_dataloader.batch_size=4",
+                "val_dataloader.batch_size=4",
+                "test_dataloader.batch_size=4",
+                "train_cfg.max_epochs=1",
+                "default_hooks.logger.interval=1"
+            ],
+            "cwd": "${workspaceFolder}/mmx",
+            "console": "integratedTerminal",
+            "justMyCode": false,
+            "env": {
+                "PYTHONUNBUFFERED": "1",
+                "CUDA_LAUNCH_BLOCKING": "1",
+                "PYTHONPATH": "${workspaceFolder}/mmx"
+            }
+        },
+        {
+            "name": "Debug MaskedEmbedGRU (P12, 原始配置)",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/mmx/tools/train.py",
+            "args": [
+                "${workspaceFolder}/mmx/config/embedGRU/p12_masked_gru.py"
+            ],
+            "cwd": "${workspaceFolder}/mmx",
+            "console": "integratedTerminal",
+            "justMyCode": false,
+            "env": {
+                "PYTHONUNBUFFERED": "1",
+                "PYTHONPATH": "${workspaceFolder}/mmx"
+            }
+        },
+        {
+            "name": "Debug Train P12 GRU",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/mmx/tools/train.py",
+            "args": ["${workspaceFolder}/mmx/config/baseline/p12_gru.py"],
+            "cwd": "${workspaceFolder}/mmx",
+            "console": "integratedTerminal",
+            "justMyCode": false,
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}/mmx"
+            }
+        },
+        {
+            "name": "Python Debugger: Current File",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${file}",
+            "console": "integratedTerminal"
+        }
+    ]
+}
